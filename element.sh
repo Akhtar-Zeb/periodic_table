@@ -21,6 +21,9 @@ else
   then
     SYMBOL=$1
     RESULT=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM properties JOIN elements USING(atomic_number) JOIN types USING(type_id) WHERE SYMBOL = '$SYMBOL';")
+  else
+    NAME=$1
+    RESULT=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM properties JOIN elements USING(atomic_number) JOIN types USING(type_id) WHERE name = '$NAME';")
   fi
 fi
 
