@@ -27,6 +27,12 @@ else
   fi
 fi
 
+# If no result found
+if [[ -z $RESULT ]]; then
+  echo "I could not find that element in the database."
+  exit 0
+fi
+
 
 # print the result
 echo $RESULT | while IFS="|" read ATOMIC_NUMBER NAME SYMBOL TYPE ATOMIC_MASS MELTING_POINT BOILING_POINT
