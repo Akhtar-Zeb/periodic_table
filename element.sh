@@ -14,6 +14,14 @@ then
   ATOMIC_NUMBER=$1
   RESULT=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM properties JOIN elements USING(atomic_number) JOIN types USING(type_id) WHERE atomic_number = $ATOMIC_NUMBER;")
   echo $RESULT
+
+  # If first argument is symbol
+else 
+  if [[ $1 =~ ^[A-Za-z]{1,2}$ ]]
+  then
+    SYMBOL=$1
+    RESULT=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM properties JOIN elements USING(atomic_number) JOIN types USING(type_id) WHERE SYMBOL = '$SYMBOL';")
+  fi
 fi
 
 
