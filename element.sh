@@ -13,7 +13,6 @@ if [[ $1 =~ ^[0-9]+$ ]]
 then
   ATOMIC_NUMBER=$1
   RESULT=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM properties JOIN elements USING(atomic_number) JOIN types USING(type_id) WHERE atomic_number = $ATOMIC_NUMBER;")
-  echo $RESULT
 
   # If first argument is symbol
 else 
@@ -32,7 +31,6 @@ if [[ -z $RESULT ]]; then
   echo "I could not find that element in the database."
   exit 0
 fi
-
 
 # print the result
 echo $RESULT | while IFS="|" read ATOMIC_NUMBER NAME SYMBOL TYPE ATOMIC_MASS MELTING_POINT BOILING_POINT
